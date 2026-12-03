@@ -3,7 +3,7 @@
   "team": "SG Poing I",
   "season": 2026,
   "source": "https://www.ost.volleyball-freizeit.de/saison/1096",
-  "stamp": "27.11.2026 · 14:27 Uhr",
+  "stamp": "03.12.2026 · 22:38 Uhr",
   "names": [
     "SVN München",
     "Putzbrunner SV I",
@@ -142,25 +142,18 @@
       3
     ],
     [
-      3,
-      7,
-      "2026-11-26",
-      "20:00",
-      null
-    ],
-    [
       0,
       1,
       "2026-12-02",
       "20:00",
-      null
+      2
     ],
     [
       7,
       5,
       "2026-12-03",
       "20:00",
-      null
+      1
     ],
     [
       2,
@@ -406,18 +399,25 @@
       "2027-04-16",
       "20:00",
       null
+    ],
+    [
+      3,
+      7,
+      "",
+      "",
+      null
     ]
   ],
   "stats": [
     [
-      14,
-      5,
-      5
+      16,
+      6,
+      6
     ],
     [
-      12,
+      13,
       5,
-      5
+      6
     ],
     [
       8,
@@ -435,9 +435,9 @@
       5
     ],
     [
-      4,
-      1,
-      5
+      6,
+      2,
+      6
     ],
     [
       3,
@@ -445,9 +445,9 @@
       4
     ],
     [
-      1,
+      2,
       0,
-      3
+      4
     ]
   ],
   "own": [
@@ -545,16 +545,35 @@
           25
         ]
       ]
+    ],
+    [
+      "2026-12-03",
+      "A",
+      "SpVgg Höhenkirchen",
+      [
+        [
+          25,
+          19
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          25,
+          19
+        ]
+      ]
     ]
   ],
   "seasonRow": [
     "2026/27",
     "6 / 8",
-    5,
-    1,
+    6,
+    2,
     "Laufend"
   ],
-  "archiveRow": "<tr><td><a href=\"https://www.ost.volleyball-freizeit.de/saison/1096\" rel=\"noopener\" target=\"_blank\">2026/27</a></td><td>SG Poing I</td><td>6 / 8</td><td>5</td><td>1</td><td>4</td><td>20,0 %</td><td>4</td><td>4:11</td><td>280:346</td><td>Laufend</td></tr>",
+  "archiveRow": "<tr><td><a href=\"https://www.ost.volleyball-freizeit.de/saison/1096\" rel=\"noopener\" target=\"_blank\">2026/27</a></td><td>SG Poing I</td><td>6 / 8</td><td>6</td><td>2</td><td>4</td><td>33,3 %</td><td>6</td><td>6:12</td><td>349:409</td><td>Laufend</td></tr>",
   "complete": false,
   "leagueMatches": [
     {
@@ -936,28 +955,46 @@
       ]
     },
     {
-      "home": "SV Forsting-Pfaffing",
-      "away": "SpVgg Höhenkirchen",
-      "date": "2026-11-26",
-      "time": "20:00",
-      "score": null,
-      "sets": []
-    },
-    {
       "home": "SVN München",
       "away": "Putzbrunner SV I",
       "date": "2026-12-02",
       "time": "20:00",
-      "score": null,
-      "sets": []
+      "score": 2,
+      "sets": [
+        [
+          25,
+          16
+        ],
+        [
+          14,
+          25
+        ],
+        [
+          25,
+          6
+        ]
+      ]
     },
     {
       "home": "SpVgg Höhenkirchen",
       "away": "SG Poing I",
       "date": "2026-12-03",
       "time": "20:00",
-      "score": null,
-      "sets": []
+      "score": 1,
+      "sets": [
+        [
+          19,
+          25
+        ],
+        [
+          25,
+          19
+        ],
+        [
+          19,
+          25
+        ]
+      ]
     },
     {
       "home": "TV Markt Schwaben II",
@@ -1238,30 +1275,38 @@
       "time": "20:00",
       "score": null,
       "sets": []
+    },
+    {
+      "home": "SV Forsting-Pfaffing",
+      "away": "SpVgg Höhenkirchen",
+      "date": "",
+      "time": "",
+      "score": null,
+      "sets": []
     }
   ],
   "leagueStandings": [
     {
       "team": "SVN München",
       "rank": 1,
-      "points": 14,
-      "wins": 5,
-      "setsFor": 14,
-      "setsAgainst": 1,
-      "ballsFor": 374,
-      "ballsAgainst": 274,
-      "games": 5
+      "points": 16,
+      "wins": 6,
+      "setsFor": 16,
+      "setsAgainst": 2,
+      "ballsFor": 438,
+      "ballsAgainst": 321,
+      "games": 6
     },
     {
       "team": "Putzbrunner SV I",
       "rank": 2,
-      "points": 12,
+      "points": 13,
       "wins": 5,
-      "setsFor": 12,
-      "setsAgainst": 3,
-      "ballsFor": 350,
-      "ballsAgainst": 277,
-      "games": 5
+      "setsFor": 13,
+      "setsAgainst": 5,
+      "ballsFor": 397,
+      "ballsAgainst": 341,
+      "games": 6
     },
     {
       "team": "TV Markt Schwaben II",
@@ -1299,13 +1344,13 @@
     {
       "team": "SG Poing I",
       "rank": 6,
-      "points": 4,
-      "wins": 1,
-      "setsFor": 4,
-      "setsAgainst": 11,
-      "ballsFor": 280,
-      "ballsAgainst": 346,
-      "games": 5
+      "points": 6,
+      "wins": 2,
+      "setsFor": 6,
+      "setsAgainst": 12,
+      "ballsFor": 349,
+      "ballsAgainst": 409,
+      "games": 6
     },
     {
       "team": "TSV Vaterstetten II",
@@ -1321,13 +1366,13 @@
     {
       "team": "SpVgg Höhenkirchen",
       "rank": 8,
-      "points": 1,
+      "points": 2,
       "wins": 0,
-      "setsFor": 1,
-      "setsAgainst": 8,
-      "ballsFor": 181,
-      "ballsAgainst": 224,
-      "games": 3
+      "setsFor": 2,
+      "setsAgainst": 10,
+      "ballsFor": 244,
+      "ballsAgainst": 293,
+      "games": 4
     }
   ]
 }

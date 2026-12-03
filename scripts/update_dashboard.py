@@ -24,7 +24,7 @@ def replace(s,p,v):
     return s
 def js(v): return json.dumps(v,ensure_ascii=False,separators=(",",":"))
 def pct(a,b): return (f"{100*a/b:.1f}".replace(".",",")+" %") if b else "—"
-def date(d): return datetime.fromisoformat(d).strftime("%d.%m.%Y")
+def date(d): return datetime.fromisoformat(d).strftime("%d.%m.%Y") if d else "Termin offen"
 def pair(s): return tuple(int(x.strip()) for x in s.split(":"))
 def won(m): return sum(a>b for a,b in m[3])
 def parse(soup,names,allow_unscheduled=False):
@@ -126,7 +126,7 @@ def fetch_source(names):
             require(len(raw)<=4_000_000,"Source too large")
             soup=BeautifulSoup(raw,"html5lib")
             print("League title:",soup.title.get_text(" ",strip=True) if soup.title else "(none)",flush=True)
-            return parse(soup,names)
+            return parse(soup,names,allow_unscheduled=True)
         except Exception as exc:
             errors.append(f"{url}: {exc}")
             print("Source rejected:",errors[-1],flush=True)
@@ -155,7 +155,7 @@ def main():
     require(set(old)==set(matches),"Fixture identities changed")
     for key,(m,st) in matches.items():
         require(old[key][4] is None or m[4] is not None,"Source lost existing result; possibly stale")
-        require(m[4] is None or m[2]<=NOW.date().isoformat(),"Future result")
+        require(m[4] is None or (m[2] and m[2]<=NOW.date().isoformat()),"Missing or future result date")
     order=sorted(table,key=lambda i:table[i][0]); names=[names0[i] for i in order]
     poing=names.index("SG Poing I"); oldpoing=names0.index("SG Poing I")
     stats=[[table[i][1],table[i][2],table[i][7]] for i in order]
@@ -166,7 +166,7 @@ def main():
         if score is not None and oldpoing in (h,v):
             home=h==oldpoing
             own.append([d,"H" if home else "A",names0[v if home else h],st if home else [xy[::-1] for xy in st]])
-    sortkey=lambda m:(m[2],m[3],m[0],m[1])
+    sortkey=lambda m:(m[2] or "9999",m[3],m[0],m[1])
     games.sort(key=sortkey); own.sort()
     hist=[m for m in hist0 if m[0]<"2026-07-01"]+own
     rank,points,w,sw,sl,bp,ba,g=table[oldpoing]; n=len(names)
@@ -194,7 +194,7 @@ def main():
         tablehtml+=f'<tr class="{cl}"><td>{rr}</td><td>{escape(names0[i])}</td><td>{p}</td><td>{ww}</td><td>{gg}</td><td>{x}:{y}</td></tr>'
     s=replace(s,r'(<h2>Ligatabelle</h2>.*?<tbody>).*?(</tbody>)',lambda m:m[1]+tablehtml+m[2])
     pending=[m for m in games if poing in m[:2] and m[4] is None]
-    fixtures="".join(f'<div class="fixture"><span class="pill">{"Heimspiel" if m[0]==poing else "Auswärts"}</span><strong>{escape(names[m[0]])} – {escape(names[m[1]])}</strong><small>{date(m[2])} · {m[3]} Uhr</small></div>' for m in pending[:2]) or "<p>Keine offenen Spiele.</p>"
+    fixtures="".join(f'<div class="fixture"><span class="pill">{"Heimspiel" if m[0]==poing else "Auswärts"}</span><strong>{escape(names[m[0]])} – {escape(names[m[1]])}</strong><small>{date(m[2])}{" · "+m[3]+" Uhr" if m[3] else ""}</small></div>' for m in pending[:2]) or "<p>Keine offenen Spiele.</p>"
     s=replace(s,r'(<div class="next">).*?(</div><p style="margin-top:15px">)',lambda m:m[1]+fixtures+m[2])
     rows=""
     for m in reversed(own[-5:]):
@@ -252,7 +252,7 @@ def self_test():
     rows=[]
     moved=False
     for h,v,d,t,score in games:
-        if score is None and not moved:
+        if score is None and d and not moved:
             t="20:01" if t!="20:01" else "20:02"
             moved=True
         values=[]
@@ -266,12 +266,12 @@ def self_test():
             for i,a,b,ss in ((h,score,3-score,st),(v,3-score,score,[xy[::-1] for xy in st])):
                 z=sums[i]; z[0]+=a; z[1]+=int(a>=2); z[2]+=a; z[3]+=b; z[4]+=sum(x for x,y in ss); z[5]+=sum(y for x,y in ss); z[6]+=1
         # Include TH, non-breaking spaces, separate logo cells, and nested names.
-        rows.append("<tr><th>1</th><td>"+date(d)+"</td><td>"+t+"</td><td><a>"+escape(names[h])+"</a></td><td></td><td><span>"+escape(names[v])+"</span></td>"+"".join("<td>"+str(x)+"</td>" for x in values or [""]*12)+"</tr>")
+        rows.append("<tr><th>1</th><td>"+(date(d) if d else "z unbestimmt")+"</td><td>"+t+"</td><td><a>"+escape(names[h])+"</a></td><td></td><td><span>"+escape(names[v])+"</span></td>"+"".join("<td>"+str(x)+"</td>" for x in values or [""]*12)+"</tr>")
     standing=[]
     for i,z in enumerate(sums):
         p,w,sw,sl,bp,ba,g=z
         standing.append(f'<tr><th>{i+1}</th><td></td><td><a>{escape(names[i])}</a></td><td></td><td>{p}</td><td>{w}</td><td><span style="display:none">14</span> {sw}&nbsp;:&nbsp;{sl}</td><td><span style="display:none">1.36496350365</span> {bp}:{ba}</td><td>{g}</td></tr>')
-    data=parse(BeautifulSoup("<table>"+"".join(standing+rows)+"</table>","html5lib"),names)
+    data=parse(BeautifulSoup("<table>"+"".join(standing+rows)+"</table>","html5lib"),names,allow_unscheduled=True)
     require(len(data[0])==len(games),"Parser regression")
     with tempfile.TemporaryDirectory() as tmp:
         PATH=Path(tmp)/"index.html"
