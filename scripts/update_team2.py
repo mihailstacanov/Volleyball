@@ -64,12 +64,14 @@ def main():
     games.sort(key=lambda m:(m[2] or "9999",m[3],m[0],m[1]))
     played.sort(key=lambda m:(m[1],m[2],m[3]))
     newtable=[list(table[i]) for i in order]
-    if names!=data["names"] or games!=sorted(data["games"],key=lambda m:(m[2] or "9999",m[3],m[0],m[1])) or played!=data["own"] or newtable!=data["table"]:
-        data.update(names=names,games=games,table=newtable,own=played,stamp=NOW.strftime("%d.%m.%Y · %H:%M Uhr"))
+    save_snapshot="--save-snapshot" in sys.argv and "--check" not in sys.argv
+    league_changed=False
+    if save_snapshot:
+        from season_store import league_details_changed
+        league_changed=league_details_changed(PATH,matches,table,source_names)
+    if league_changed or names!=data["names"] or games!=sorted(data["games"],key=lambda m:(m[2] or "9999",m[3],m[0],m[1])) or played!=data["own"] or newtable!=data["table"]:
+        data.update(names=names,games=games,table=newtable,own=played,stamp=checked_stamp())
     check_seed(data)
-    if "--save-snapshot" in sys.argv and "--check" not in sys.argv:
-        data["stamp"]=checked_stamp()
-        print("Successful source check; timestamp refreshed even without new results.",flush=True)
     print("Team II validated",len(games),"fixtures",len(names),"standings",len(played),"own matches",flush=True)
     print("Using locally stored historical archive.",flush=True)
     if data!=old and "--check" not in sys.argv:
@@ -77,7 +79,7 @@ def main():
         s=s[:m.start(1)]+value+s[m.end(1):]
         s=re.sub(r"(Datenstand )\d{2}\.\d{2}\.\d{4}(?: · (?:\d{2}:\d{2} Uhr|Uhrzeit nicht erfasst))?",lambda m:m[1]+data["stamp"],s,count=1)
         PATH.write_text(s,encoding="utf-8")
-    if "--save-snapshot" in sys.argv and "--check" not in sys.argv:
+    if save_snapshot and (league_changed or data!=old):
         from season_store import snapshot
         snapshot(PATH,matches,table,source_names)
 def test_unchanged_stamp(data):
@@ -104,12 +106,12 @@ def test_unchanged_stamp(data):
         PATH=Path(tmp)/"team2.html"
         PATH.write_bytes(original.read_bytes())
         try:
-            with patch.object(sys,"argv",["update_team2.py","--save-snapshot"]), patch(__name__+".load",return_value=None), patch(__name__+".parse",return_value=(fixtures,table)), patch(__name__+".checked_stamp",return_value=fake_stamp), patch("season_store.snapshot") as save:
+            with patch.object(sys,"argv",["update_team2.py","--save-snapshot"]), patch(__name__+".load",return_value=None), patch(__name__+".parse",return_value=(fixtures,table)), patch(__name__+".checked_stamp",return_value=fake_stamp), patch("season_store.league_details_changed",return_value=False), patch("season_store.snapshot") as save:
                 main()
                 s,_,updated=read_page()
-                require(updated["stamp"]==fake_stamp and "Datenstand "+fake_stamp in s,"Unchanged Team II timestamp not updated")
+                require(updated["stamp"]==data["stamp"] and "Datenstand "+data["stamp"] in s,"Unchanged Team II timestamp was modified")
                 require(all(updated[k]==data[k] for k in data if k!="stamp"),"Unchanged Team II data modified")
-                require(save.call_count==1,"Team II snapshot not saved")
+                require(save.call_count==0,"Unchanged Team II snapshot was saved")
         finally:
             PATH=original
 if __name__=="__main__": main()

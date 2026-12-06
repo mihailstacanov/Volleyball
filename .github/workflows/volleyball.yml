@@ -15,6 +15,8 @@ jobs:
     timeout-minutes: 8
     permissions:
       contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@v5
       - run: python -m pip install -r requirements.txt
@@ -27,16 +29,19 @@ jobs:
       - name: Verify local archive
         run: python scripts/season_store.py verify index.html
       - name: Commit verified changes
+        id: commit
         run: |
           git diff --check
           git add index.html data/seasons/
           if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No new league data."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Refresh verified volleyball league data"
             git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
   verify:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -58,6 +63,8 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -72,20 +79,23 @@ jobs:
       - name: Verify local archive
         run: python scripts/season_store.py verify team2.html
       - name: Commit verified Team II data
+        id: commit
         run: |
           git diff --check
           git add team2.html data/seasons/
           if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No new Team II data."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Refresh verified SG Poing II league data"
             git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
   deploy:
     needs: [refresh, verify, refresh2]
-    if: always() && github.repository == 'mihailstacanov/Volleyball' && github.ref == 'refs/heads/main' && ((github.event_name == 'push' && needs.refresh.result == 'skipped' && needs.verify.result == 'success') || (github.event_name == 'workflow_dispatch' && needs.refresh.result == 'success'))
+    if: always() && github.repository == 'mihailstacanov/Volleyball' && github.ref == 'refs/heads/main' && ((github.event_name == 'push' && needs.refresh.result == 'skipped' && needs.verify.result == 'success') || (github.event_name == 'workflow_dispatch' && needs.refresh.result == 'success' && (needs.refresh.outputs.changed == 'true' || needs.refresh2.outputs.changed == 'true')))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

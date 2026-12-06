@@ -94,6 +94,18 @@ def current(path):
     d["complete"]=all(x[4] is not None for x in d["games"])
     return d
 
+def league_details(fixtures,table,source_names):
+    matches=[dict(home=source_names[m[0]],away=source_names[m[1]],date=m[2],time=m[3],score=m[4],sets=sets) for m,sets in sorted(fixtures.values(),key=lambda v:(v[0][2] or "9999",v[0][3],source_names[v[0][0]],source_names[v[0][1]]))]
+    standings=[dict(team=source_names[i],rank=t[0],points=t[1],wins=t[2],setsFor=t[3],setsAgainst=t[4],ballsFor=t[5],ballsAgainst=t[6],games=t[7]) for i,t in sorted(table.items(),key=lambda v:v[1][0])]
+    return dict(leagueMatches=matches,leagueStandings=standings)
+
+def league_details_changed(path,fixtures,table,source_names):
+    target=snapshot_path(path)
+    if not target.exists():
+        return True
+    old=read(target)
+    return any(old.get(k)!=v for k,v in league_details(fixtures,table,source_names).items())
+
 def snapshot(path,fixtures=None,table=None,source_names=None):
     d=current(path)
     target=snapshot_path(path)
@@ -105,8 +117,7 @@ def snapshot(path,fixtures=None,table=None,source_names=None):
         require(old_results.keys()<=new_results.keys(),"Snapshot would lose completed matches")
     if fixtures is not None:
         require(table is not None and source_names is not None,"Missing full league snapshot")
-        d["leagueMatches"]=[dict(home=source_names[m[0]],away=source_names[m[1]],date=m[2],time=m[3],score=m[4],sets=sets) for m,sets in sorted(fixtures.values(),key=lambda v:(v[0][2] or "9999",v[0][3],source_names[v[0][0]],source_names[v[0][1]]))]
-        d["leagueStandings"]=[dict(team=source_names[i],rank=t[0],points=t[1],wins=t[2],setsFor=t[3],setsAgainst=t[4],ballsFor=t[5],ballsAgainst=t[6],games=t[7]) for i,t in sorted(table.items(),key=lambda v:v[1][0])]
+        d.update(league_details(fixtures,table,source_names))
     elif old:
         # A render-only run never erases richer data previously collected.
         for k in ("leagueMatches","leagueStandings"):
