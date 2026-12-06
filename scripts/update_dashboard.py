@@ -114,7 +114,13 @@ def parse(soup,names,allow_unscheduled=False):
         require((p,ww,x,y,bp,ba,g)==(sw,w,sw,sl,sum(a for a,b in ss),sum(b for a,b in ss),len(played)),"Official totals disagree: "+names[i])
     return fixtures,table
 
-def fetch_source(names):
+def validate_against_previous(matches, old):
+    require(set(old)==set(matches),"Fixture identities changed")
+    for key,(m,_) in matches.items():
+        require(old[key][4] is None or m[4] is not None,"Source lost existing result; possibly stale")
+        require(m[4] is None or (m[2] and m[2]<=NOW.date().isoformat()),"Missing or future result date")
+
+def fetch_source(names, old):
     errors=[]
     for url in (URL,"https://www.ost.volleyball-freizeit.de/schedule/overview/1096"):
         try:
@@ -126,7 +132,9 @@ def fetch_source(names):
             require(len(raw)<=4_000_000,"Source too large")
             soup=BeautifulSoup(raw,"html5lib")
             print("League title:",soup.title.get_text(" ",strip=True) if soup.title else "(none)",flush=True)
-            return parse(soup,names,allow_unscheduled=True)
+            matches,table=parse(soup,names,allow_unscheduled=True)
+            validate_against_previous(matches,old)
+            return matches,table
         except Exception as exc:
             errors.append(f"{url}: {exc}")
             print("Source rejected:",errors[-1],flush=True)
@@ -150,12 +158,9 @@ def main():
     seasons0=extract(s,r"seasonRows=(\[\[.*?\]\]);")
     stats0=extract(s,r"stats=(\[\[.*?\]\]);")
     require(NOW.date().isoformat()<"2027-07-01","Season ended: review new league ID and halls first")
-    matches,table=fetch_source(names0)
     old={(m[0],m[1]):m for m in games0}
-    require(set(old)==set(matches),"Fixture identities changed")
-    for key,(m,st) in matches.items():
-        require(old[key][4] is None or m[4] is not None,"Source lost existing result; possibly stale")
-        require(m[4] is None or (m[2] and m[2]<=NOW.date().isoformat()),"Missing or future result date")
+    matches,table=fetch_source(names0,old)
+    validate_against_previous(matches,old)
     order=sorted(table,key=lambda i:table[i][0]); names=[names0[i] for i in order]
     poing=names.index("SG Poing I"); oldpoing=names0.index("SG Poing I")
     stats=[[table[i][1],table[i][2],table[i][7]] for i in order]
@@ -172,14 +177,13 @@ def main():
     rank,points,w,sw,sl,bp,ba,g=table[oldpoing]; n=len(names)
     require(g==len(own),"Missing Poing match details")
     seasons=[["2026/27",f"{rank} / {n}",g,w,"Laufend"]]+seasons0[1:]
-    if names==names0 and sorted(games0,key=sortkey)==games and hist0==hist and stats0==stats and seasons0==seasons:
-        print("No changed league data.")
-        if "--save-snapshot" in sys.argv:
-            from season_store import snapshot
-            checked=stamp_page(s,checked_stamp())
-            if checked!=s: PATH.write_text(checked,encoding="utf-8")
-            snapshot(PATH,matches,table,names0)
-            print("Successful source check; timestamp refreshed even without new results.",flush=True)
+    save_snapshot="--save-snapshot" in sys.argv
+    league_changed=False
+    if save_snapshot:
+        from season_store import league_details_changed
+        league_changed=league_details_changed(PATH,matches,table,names0)
+    if not league_changed and names==names0 and sorted(games0,key=sortkey)==games and hist0==hist and stats0==stats and seasons0==seasons:
+        print("Source verified; no league changes. Datenstand and snapshot unchanged.",flush=True)
         return
     s=replace(s,r"const teams=\[.*?\], games=\[\[.*?\]\], poing=\d+, stats=\[\[.*?\]\];",f"const teams={js(names)}, games={js(games)}, poing={poing}, stats={js(stats)};")
     s=replace(s,r"const histRaw=\[\[.*?\]\], seasonRows=\[\[.*?\]\];",f"const histRaw={js(hist)}, seasonRows={js(seasons)};")
@@ -229,11 +233,11 @@ def main():
     archive=f'<td>SG Poing I</td><td>{rank} / {n}</td><td>{g}</td><td>{w}</td><td>{g-w}</td><td>{pct(w,g)}</td><td>{points}</td><td>{sw}:{sl}</td><td>{bp}:{ba}</td><td>Laufend</td>'
     s=replace(s,r'(>2026/27</a></td>)<td>SG Poing I</td>.*?(</tr>)',lambda m:m[1]+archive+m[2])
     s=replace(s,r"Detailanalyse: alle \d+ Spiele aus 2022/23 bis 2026/27 \(Stand \d{2}\.\d{2}\.\d{4}\)",f"Detailanalyse: alle {len(hist)} Spiele aus 2022/23 bis 2026/27 (Stand {stamp})")
-    s=stamp_page(s,checked_stamp() if "--save-snapshot" in sys.argv else NOW.strftime("%d.%m.%Y · %H:%M Uhr"))
+    s=stamp_page(s,checked_stamp())
     s=re.sub(r"DTSTAMP:\d{8}T\d{6}Z","DTSTAMP:"+datetime.now(ZoneInfo("UTC")).strftime("%Y%m%dT%H%M%SZ"),s)
     require(all(x in s for x in ('id="calbody"','id="dashrefresh"','id="hallenkarte"','id="installapp"','id="dashmenutoggle"','id="adminrefresh"')),"Existing features lost")
     PATH.write_text(s,encoding="utf-8")
-    if "--save-snapshot" in sys.argv:
+    if save_snapshot:
         from season_store import snapshot
         snapshot(PATH,matches,table,names0)
     print(f"Validated {len(games)} fixtures, {g} Poing results, rank {rank}/{n}.")
@@ -283,13 +287,18 @@ def self_test():
                 require(updated!=source,"Render regression: no update")
                 main()
                 require(PATH.read_text(encoding="utf-8")==updated,"Render regression: not idempotent")
-                # An unchanged but successfully validated live refresh must advance
-                # only the check timestamp and save a corresponding snapshot.
+                # A successful no-op must not modify the published date or snapshot.
                 fake_stamp="01.12.2026 · 12:34 Uhr"
-                with patch.object(sys,"argv",["update_dashboard.py","--save-snapshot"]), patch(__name__+".checked_stamp",return_value=fake_stamp), patch("season_store.snapshot") as save:
+                with patch.object(sys,"argv",["update_dashboard.py","--save-snapshot"]), patch(__name__+".checked_stamp",return_value=fake_stamp), patch("season_store.league_details_changed",return_value=False), patch("season_store.snapshot") as save:
                     main()
-                    require(PATH.read_text(encoding="utf-8")==stamp_page(updated,fake_stamp),"Unchanged refresh must only update check timestamp")
-                    require(save.call_count==1,"Snapshot not saved after successful check")
+                    require(PATH.read_text(encoding="utf-8")==updated,"Unchanged refresh rewrote the page or Datenstand")
+                    require(save.call_count==0,"No-op rewrote the snapshot")
+                # A real league-only detail change (e.g. another team's set scores)
+                # must have a new data stamp even if embedded summary arrays agree.
+                with patch.object(sys,"argv",["update_dashboard.py","--save-snapshot"]), patch(__name__+".checked_stamp",return_value=fake_stamp), patch("season_store.league_details_changed",return_value=True), patch("season_store.snapshot") as save:
+                    main()
+                    require("Datenstand "+fake_stamp in PATH.read_text(encoding="utf-8"),"League detail change did not publish")
+                    require(save.call_count==1,"League detail change did not save its snapshot")
         finally:
             PATH=original
     print("Synthetic parser and dashboard update regression tests passed.",flush=True)
