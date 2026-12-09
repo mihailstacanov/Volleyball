@@ -50,7 +50,7 @@ Datenquelle ist das öffentliche Portal [Volleyball-Freizeit Oberbayern Ost](htt
 3. Daten mit dem gespeicherten Archiv zusammenführen und saisonbezogene Snapshots speichern.
 4. Geprüfte HTML-Dateien und Snapshots in Git übernehmen und die Website über GitHub Pages veröffentlichen.
 
-**Datenstand** bezeichnet den Zeitpunkt der letzten verifizierten Änderung von Ergebnissen, Satzdaten, Tabelle oder Spielplan in der Zeitzone Europe/Berlin. Erfolgreiche Prüfungen ohne Änderung werden protokolliert, ändern aber weder Datenstand noch Saison-Snapshot oder die veröffentlichte Website. Fehlerhafte oder veraltete Abrufe werden nicht veröffentlicht.
+**Datenstand** bezeichnet den Zeitpunkt der letzten verifizierten Änderung von Ergebnissen, Satzdaten, Tabelle oder Spielplan in der Zeitzone Europe/Berlin. **Zuletzt geprüft** ist der gemeinsame Zeitpunkt des letzten erfolgreichen manuellen Workflow-Abrufs für beide Ligen. Auch ohne neue Ergebnisse wird diese Prüfuhrzeit auf beiden Seiten veröffentlicht; Datenstand und Saison-Snapshots bleiben unverändert. Schlägt eine der beiden Prüfungen fehl, werden weder Prüfuhrzeit noch Teilergebnisse dieses Abrufs veröffentlicht.
 
 Der manuelle Datenabruf ist dem Repository-Eigentümer vorbehalten: [Actions → Volleyball Dashboard → Run workflow](https://github.com/mihailstacanov/Volleyball/actions/workflows/volleyball.yml), Branch `main`. Normale Pushes auf main führen lokale Prüfungen und eine Veröffentlichung aus, ohne historische Ligaseiten erneut abzurufen.
 
