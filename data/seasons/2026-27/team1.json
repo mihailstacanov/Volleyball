@@ -3,7 +3,7 @@
   "team": "SG Poing I",
   "season": 2026,
   "source": "https://www.ost.volleyball-freizeit.de/saison/1096",
-  "stamp": "07.12.2026 · 14:55 Uhr",
+  "stamp": "13.12.2026 · 20:22 Uhr",
   "names": [
     "SVN München",
     "Putzbrunner SV I",
@@ -194,6 +194,13 @@
       6,
       3,
       "2027-01-11",
+      "20:00",
+      null
+    ],
+    [
+      3,
+      7,
+      "2027-01-14",
       "20:00",
       null
     ],
@@ -398,13 +405,6 @@
       0,
       "2027-04-16",
       "20:00",
-      null
-    ],
-    [
-      3,
-      7,
-      "",
-      "",
       null
     ]
   ],
@@ -1058,6 +1058,14 @@
       "sets": []
     },
     {
+      "home": "SV Forsting-Pfaffing",
+      "away": "SpVgg Höhenkirchen",
+      "date": "2027-01-14",
+      "time": "20:00",
+      "score": null,
+      "sets": []
+    },
+    {
       "home": "SVN München",
       "away": "SpVgg Höhenkirchen",
       "date": "2027-01-20",
@@ -1286,14 +1294,6 @@
       "away": "SVN München",
       "date": "2027-04-16",
       "time": "20:00",
-      "score": null,
-      "sets": []
-    },
-    {
-      "home": "SV Forsting-Pfaffing",
-      "away": "SpVgg Höhenkirchen",
-      "date": "",
-      "time": "",
       "score": null,
       "sets": []
     }
