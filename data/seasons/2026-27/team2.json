@@ -3,15 +3,15 @@
   "team": "SG Poing II",
   "season": 2026,
   "source": "https://www.ost.volleyball-freizeit.de/saison/1106",
-  "stamp": "09.12.2026 · 22:59 Uhr",
+  "stamp": "16.12.2026 · 22:51 Uhr",
   "names": [
-    "SG Poing II",
     "TSV Vaterstetten III",
+    "SG Poing II",
     "ATSV Kirchseeon I",
     "SV Heimstetten I",
     "SC Eching II",
-    "Kirchheimer SC I",
-    "TSV Unterföhring II"
+    "TSV Unterföhring II",
+    "Kirchheimer SC I"
   ],
   "games": [
     [
@@ -22,7 +22,7 @@
       2
     ],
     [
-      1,
+      0,
       2,
       "2026-10-05",
       "20:00",
@@ -30,41 +30,41 @@
     ],
     [
       4,
-      0,
+      1,
       "2026-10-08",
       "20:00",
       0
     ],
     [
-      6,
-      1,
+      5,
+      0,
       "2026-10-15",
       "20:00",
       0
     ],
     [
-      5,
+      6,
       4,
       "2026-10-20",
       "20:15",
       1
     ],
     [
-      6,
-      0,
+      5,
+      1,
       "2026-10-22",
       "20:00",
       0
     ],
     [
-      1,
-      5,
+      0,
+      6,
       "2026-10-26",
       "20:00",
       2
     ],
     [
-      0,
+      1,
       2,
       "2026-10-29",
       "20:15",
@@ -72,13 +72,13 @@
     ],
     [
       2,
-      5,
+      6,
       "2026-11-16",
       "20:00",
       3
     ],
     [
-      1,
+      0,
       4,
       "2026-11-23",
       "20:00",
@@ -86,28 +86,28 @@
     ],
     [
       2,
-      6,
+      5,
       "2026-11-23",
       "20:00",
       2
     ],
     [
       3,
-      0,
+      1,
       "2026-11-25",
       "20:00",
       1
     ],
     [
-      6,
+      5,
       3,
       "2026-11-30",
       "20:15",
       2
     ],
     [
-      0,
-      5,
+      1,
+      6,
       "2026-12-03",
       "20:15",
       1
@@ -120,56 +120,56 @@
       2
     ],
     [
-      1,
       0,
+      1,
       "2026-12-14",
       "20:00",
-      null
+      2
     ],
     [
-      5,
       6,
+      5,
       "2026-12-15",
       "20:15",
-      null
+      1
     ],
     [
       3,
       2,
       "2026-12-16",
       "20:00",
-      null
+      2
     ],
     [
       3,
-      1,
+      0,
       "2027-01-13",
       "20:00",
       null
     ],
     [
       4,
-      6,
+      5,
       "2027-01-14",
       "20:00",
       null
     ],
     [
-      1,
-      6,
+      0,
+      5,
       "2027-01-18",
       "20:00",
       null
     ],
     [
-      5,
+      6,
       2,
       "2027-01-19",
       "20:15",
       null
     ],
     [
-      5,
+      6,
       3,
       "2027-01-26",
       "20:15",
@@ -177,13 +177,13 @@
     ],
     [
       2,
-      1,
+      0,
       "2027-02-01",
       "20:00",
       null
     ],
     [
-      0,
+      1,
       4,
       "2027-02-04",
       "20:15",
@@ -191,13 +191,13 @@
     ],
     [
       3,
-      5,
+      6,
       "2027-02-17",
       "20:00",
       null
     ],
     [
-      1,
+      0,
       3,
       "2027-02-22",
       "20:00",
@@ -205,34 +205,34 @@
     ],
     [
       4,
-      5,
+      6,
       "2027-02-25",
       "20:00",
       null
     ],
     [
-      0,
-      6,
+      1,
+      5,
       "2027-02-25",
       "20:15",
       null
     ],
     [
       2,
-      0,
+      1,
       "2027-03-01",
       "20:00",
       null
     ],
     [
-      5,
-      1,
+      6,
+      0,
       "2027-03-02",
       "20:15",
       null
     ],
     [
-      6,
+      5,
       4,
       "2027-03-04",
       "20:00",
@@ -240,20 +240,20 @@
     ],
     [
       4,
-      1,
+      0,
       "2027-03-18",
       "20:00",
       null
     ],
     [
-      6,
+      5,
       2,
       "2027-03-18",
       "20:00",
       null
     ],
     [
-      0,
+      1,
       3,
       "2027-03-18",
       "20:15",
@@ -267,15 +267,15 @@
       null
     ],
     [
-      5,
-      0,
+      6,
+      1,
       "2027-04-06",
       "20:15",
       null
     ],
     [
       3,
-      6,
+      5,
       "2027-04-07",
       "20:00",
       null
@@ -288,15 +288,15 @@
       null
     ],
     [
-      6,
       5,
+      6,
       "2027-04-15",
       "20:00",
       null
     ],
     [
-      0,
       1,
+      0,
       "2027-04-15",
       "20:15",
       null
@@ -312,43 +312,43 @@
   "table": [
     [
       1,
-      12,
+      11,
       4,
-      12,
-      3,
-      352,
-      281,
+      11,
+      4,
+      356,
+      284,
       5
     ],
     [
       2,
-      9,
-      3,
-      9,
-      3,
-      282,
-      218,
-      4
+      13,
+      4,
+      13,
+      5,
+      418,
+      355,
+      6
     ],
     [
       3,
-      7,
+      8,
       3,
+      8,
       7,
-      5,
-      269,
-      272,
-      4
+      342,
+      333,
+      5
     ],
     [
       4,
-      5,
-      1,
-      5,
       7,
-      249,
-      271,
-      4
+      2,
+      7,
+      8,
+      310,
+      344,
+      5
     ],
     [
       5,
@@ -362,23 +362,23 @@
     ],
     [
       6,
-      4,
-      1,
-      4,
-      8,
-      257,
-      266,
-      4
+      5,
+      2,
+      5,
+      10,
+      278,
+      350,
+      5
     ],
     [
       7,
-      3,
+      5,
       1,
-      3,
-      9,
-      203,
-      279,
-      4
+      5,
+      10,
+      328,
+      341,
+      5
     ]
   ],
   "own": [
@@ -479,6 +479,26 @@
         [
           25,
           15
+        ]
+      ]
+    ],
+    [
+      2026,
+      "2026-12-14",
+      "A",
+      "TSV Vaterstetten III",
+      [
+        [
+          25,
+          27
+        ],
+        [
+          16,
+          25
+        ],
+        [
+          25,
+          22
         ]
       ]
     ]
@@ -805,24 +825,63 @@
       "away": "SG Poing II",
       "date": "2026-12-14",
       "time": "20:00",
-      "score": null,
-      "sets": []
+      "score": 2,
+      "sets": [
+        [
+          27,
+          25
+        ],
+        [
+          25,
+          16
+        ],
+        [
+          22,
+          25
+        ]
+      ]
     },
     {
       "home": "Kirchheimer SC I",
       "away": "TSV Unterföhring II",
       "date": "2026-12-15",
       "time": "20:15",
-      "score": null,
-      "sets": []
+      "score": 1,
+      "sets": [
+        [
+          21,
+          25
+        ],
+        [
+          23,
+          25
+        ],
+        [
+          27,
+          25
+        ]
+      ]
     },
     {
       "home": "SV Heimstetten I",
       "away": "ATSV Kirchseeon I",
       "date": "2026-12-16",
       "time": "20:00",
-      "score": null,
-      "sets": []
+      "score": 2,
+      "sets": [
+        [
+          27,
+          25
+        ],
+        [
+          25,
+          23
+        ],
+        [
+          9,
+          25
+        ]
+      ]
     },
     {
       "home": "SV Heimstetten I",
@@ -1019,48 +1078,48 @@
   ],
   "leagueStandings": [
     {
-      "team": "SG Poing II",
+      "team": "TSV Vaterstetten III",
       "rank": 1,
-      "points": 12,
+      "points": 11,
       "wins": 4,
-      "setsFor": 12,
-      "setsAgainst": 3,
-      "ballsFor": 352,
-      "ballsAgainst": 281,
+      "setsFor": 11,
+      "setsAgainst": 4,
+      "ballsFor": 356,
+      "ballsAgainst": 284,
       "games": 5
     },
     {
-      "team": "TSV Vaterstetten III",
+      "team": "SG Poing II",
       "rank": 2,
-      "points": 9,
-      "wins": 3,
-      "setsFor": 9,
-      "setsAgainst": 3,
-      "ballsFor": 282,
-      "ballsAgainst": 218,
-      "games": 4
+      "points": 13,
+      "wins": 4,
+      "setsFor": 13,
+      "setsAgainst": 5,
+      "ballsFor": 418,
+      "ballsAgainst": 355,
+      "games": 6
     },
     {
       "team": "ATSV Kirchseeon I",
       "rank": 3,
-      "points": 7,
+      "points": 8,
       "wins": 3,
-      "setsFor": 7,
-      "setsAgainst": 5,
-      "ballsFor": 269,
-      "ballsAgainst": 272,
-      "games": 4
+      "setsFor": 8,
+      "setsAgainst": 7,
+      "ballsFor": 342,
+      "ballsAgainst": 333,
+      "games": 5
     },
     {
       "team": "SV Heimstetten I",
       "rank": 4,
-      "points": 5,
-      "wins": 1,
-      "setsFor": 5,
-      "setsAgainst": 7,
-      "ballsFor": 249,
-      "ballsAgainst": 271,
-      "games": 4
+      "points": 7,
+      "wins": 2,
+      "setsFor": 7,
+      "setsAgainst": 8,
+      "ballsFor": 310,
+      "ballsAgainst": 344,
+      "games": 5
     },
     {
       "team": "SC Eching II",
@@ -1074,26 +1133,26 @@
       "games": 5
     },
     {
-      "team": "Kirchheimer SC I",
+      "team": "TSV Unterföhring II",
       "rank": 6,
-      "points": 4,
-      "wins": 1,
-      "setsFor": 4,
-      "setsAgainst": 8,
-      "ballsFor": 257,
-      "ballsAgainst": 266,
-      "games": 4
+      "points": 5,
+      "wins": 2,
+      "setsFor": 5,
+      "setsAgainst": 10,
+      "ballsFor": 278,
+      "ballsAgainst": 350,
+      "games": 5
     },
     {
-      "team": "TSV Unterföhring II",
+      "team": "Kirchheimer SC I",
       "rank": 7,
-      "points": 3,
+      "points": 5,
       "wins": 1,
-      "setsFor": 3,
-      "setsAgainst": 9,
-      "ballsFor": 203,
-      "ballsAgainst": 279,
-      "games": 4
+      "setsFor": 5,
+      "setsAgainst": 10,
+      "ballsFor": 328,
+      "ballsAgainst": 341,
+      "games": 5
     }
   ]
 }
