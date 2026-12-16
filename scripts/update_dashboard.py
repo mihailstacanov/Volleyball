@@ -144,10 +144,7 @@ def checked_stamp():
     return datetime.now(ZoneInfo("Europe/Berlin")).strftime("%d.%m.%Y · %H:%M Uhr")
 
 def stamp_page(s, stamp_with_time):
-    day=stamp_with_time.split(" · ")[0]
     s=replace(s,r"Datenstand \d{2}\.\d{2}\.\d{4}(?: · (?:\d{2}:\d{2} Uhr|Uhrzeit nicht erfasst))?",f"Datenstand {stamp_with_time}")
-    s=replace(s,r"(Offizielle Ligadaten</a> · Stand )\d{2}\.\d{2}\.\d{4}",lambda m:m[1]+day)
-    s=re.sub(r"(Momentaufnahme vom )\d{2}\.\d{2}\.\d{4}",lambda m:m[1]+day,s,count=1)
     return s
 
 def main():
@@ -210,8 +207,7 @@ def main():
         return kpi(label,f"{sum(won(m)>=2 for m in v)} / {len(v)}",f"{a}:{len(ss)-a} Sätze · {sum(x for x,y in ss)}:{sum(y for x,y in ss)} Bälle")
     close=[m for m in own if won(m) in (1,2)]
     analysis=split("Heimbilanz","H")+split("Auswärtsbilanz","A")+kpi("Ballpunktquote",pct(bp,bp+ba),f"{bp} von {bp+ba} Ballpunkten")+kpi("Enge Spiele (2:1 / 1:2)",f"{len(close)} / {g}",f"Davon {sum(won(m)==2 for m in close)} Siege")
-    stamp=NOW.strftime("%d.%m.%Y")
-    s=replace(s,r'(<h2 class="sectionhead" id="analyse">.*?</h2>\s*<p class="muted">).*?(</p>\s*<div class="kpis">).*?(</div>\s*<div class="twocol">)',lambda m:m[1]+f"{g} ausgewertete Spiele · alle drei Sätze werden gespielt · Momentaufnahme vom {stamp}."+m[2]+analysis+m[3])
+    s=replace(s,r'(<h2 class="sectionhead" id="analyse">.*?</h2>\s*<p class="muted">).*?(</p>\s*<div class="kpis">).*?(</div>\s*<div class="twocol">)',lambda m:m[1]+f"{g} ausgewertete Spiele · alle drei Sätze werden gespielt."+m[2]+analysis+m[3])
     form="".join(f'<span class="form{"win" if won(m)>=2 else "loss"}">{"S" if won(m)>=2 else "N"}<br/>{won(m)}:{3-won(m)}</span>' for m in own[-5:])
     s=replace(s,r'(<div class="formstrip">).*?(</div><p class="muted">).*?(</p>)',lambda m:m[1]+form+m[2]+"Chronologisch · letzte fünf Spiele."+m[3])
     s=replace(s,r'(<div id="diffchart"></div><p class="muted">).*?(</p>)',lambda m:m[1]+"Ballpunktedifferenz aus den erfassten Saisonspielen."+m[2])
@@ -232,7 +228,7 @@ def main():
     require(count==3,"Season chart markers changed")
     archive=f'<td>SG Poing I</td><td>{rank} / {n}</td><td>{g}</td><td>{w}</td><td>{g-w}</td><td>{pct(w,g)}</td><td>{points}</td><td>{sw}:{sl}</td><td>{bp}:{ba}</td><td>Laufend</td>'
     s=replace(s,r'(>2026/27</a></td>)<td>SG Poing I</td>.*?(</tr>)',lambda m:m[1]+archive+m[2])
-    s=replace(s,r"Detailanalyse: alle \d+ Spiele aus 2022/23 bis 2026/27 \(Stand \d{2}\.\d{2}\.\d{4}\)",f"Detailanalyse: alle {len(hist)} Spiele aus 2022/23 bis 2026/27 (Stand {stamp})")
+    s=replace(s,r"Detailanalyse: alle \d+ Spiele aus 2022/23 bis 2026/27",f"Detailanalyse: alle {len(hist)} Spiele aus 2022/23 bis 2026/27")
     s=stamp_page(s,checked_stamp())
     s=re.sub(r"DTSTAMP:\d{8}T\d{6}Z","DTSTAMP:"+datetime.now(ZoneInfo("UTC")).strftime("%Y%m%dT%H%M%SZ"),s)
     require(all(x in s for x in ('id="calbody"','id="dashrefresh"','id="hallenkarte"','id="installapp"','id="dashmenutoggle"','id="adminrefresh"')),"Existing features lost")
