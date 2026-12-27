@@ -1,6 +1,9 @@
 name: Volleyball Dashboard
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0 20 * * 0'
+      timezone: 'Europe/Berlin'
   pull_request:
     branches: [main]
   push:
@@ -12,7 +15,7 @@ permissions:
   contents: read
 jobs:
   refresh:
-    if: github.repository == 'mihailstacanov/Volleyball' && github.event_name == 'workflow_dispatch' && github.actor == 'mihailstacanov' && github.triggering_actor == 'mihailstacanov' && github.ref == 'refs/heads/main'
+    if: github.repository == 'mihailstacanov/Volleyball' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.actor == 'mihailstacanov' && github.triggering_actor == 'mihailstacanov'))
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
@@ -71,7 +74,7 @@ jobs:
         run: python scripts/season_store.py verify
   deploy:
     needs: [refresh, verify]
-    if: always() && github.repository == 'mihailstacanov/Volleyball' && github.ref == 'refs/heads/main' && ((github.event_name == 'push' && needs.refresh.result == 'skipped' && needs.verify.result == 'success') || (github.event_name == 'workflow_dispatch' && needs.refresh.result == 'success' && needs.refresh.outputs.changed == 'true'))
+    if: always() && github.repository == 'mihailstacanov/Volleyball' && github.ref == 'refs/heads/main' && ((github.event_name == 'push' && needs.refresh.result == 'skipped' && needs.verify.result == 'success') || ((github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && needs.refresh.result == 'success' && needs.refresh.outputs.changed == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
